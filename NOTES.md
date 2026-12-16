@@ -21,7 +21,10 @@ Single-file offline PWA (`index.html`, ~430 KB, fonts embedded) for one person's
 - Procrastination is the main risk, not fitness. Short 20-min session exists for low-motivation days.
 - Home cooking by spouse; rice at lunch, bread at dinner; oil/butter heavy; 1 egg/day; water ~2 glasses/day (too low).
 
-## Training program (v11)
+## Training program (v25, hypertrophy update 2026-12-16)
+Data review (Oct–Dec): main lifts regressed after a 3-week gap in Nov, protein ~60–90 g/day, low weekly sets for hamstrings/quads/side delts. Changes: squat/bench/RDL 4 sets; new `legcurl` (A) and `latraise` (B, dumbbell pair); goblet squat back in C; curl/skull 3 sets; burpee, crunch, knee raise dropped; side plank moved to C finisher. Lists in `WG`/`FING`. Leg volume is up again despite the uphill ride; watch recovery.
+
+## Training program (v11, superseded by v25 above)
 3 gym sessions/week (rotating A → B → C, app picks next) + 1 swim/tennis + rest. Uphill bike ride logged as "رکاب تا باشگاه".
 
 - **A**: barbell squat 3×8–10, bench press 3×8–10, barbell row 3×8–12, plank 3×30–45s, farmer walk 2×30–40s. Finisher: dead hang 2×20–40s, hanging knee raise 2×8–12.
@@ -34,7 +37,10 @@ Single-file offline PWA (`index.html`, ~430 KB, fonts embedded) for one person's
 ## Home session + bodyweight in gym (v21)
 `W.H` (home calisthenics, `home:true`) is NOT in the rotation: `nextWorkout()` cycles only non-home keys (A→B→C). It starts on demand from a button in the «فعالیت‌های دیگر» card on Today (`data-start="H"`), like swim/tennis; logged as a normal session with `w:'H'` (`wlab` → «خانه»). The `settings.home` toggle is gone (key left harmless). Each gym session carries one bodyweight movement to learn: A `pushup`×2, B `burpee`×2, C `dips`×2 (`dips` added to `HOME_IDS` so the gym library shows it).
 
-## Bar weight (v21)
+## Weights are totals (v25)
+Every weight is entered, stored and shown as the TOTAL. Barbell: bar + plates (no more per-side input). Dumbbell pairs (`EX[id].db===2`: incline, ohp, rdl, lunge, curl, farmer, latraise): both dumbbells, `inc` 5. The small `.tot` hint under the number shows «هر طرف» / «هر دست» (`hintOf`, `splitOf`, `wtxt`, `incTxt`, `rndW` rounds pairs to 5). One-time migration `migrateDB()` doubles old per-dumbbell weights for `DB2_V1` ids and sets `settings.dbTotal=true` (runs in `load()` and backup import; old backups without the flag are converted on import). Do not put `dbTotal` in `DEFAULT.settings`.
+
+## Bar weight (v21, input changed in v25)
 For `EX[id].bar` exercises the set row takes **plates per side** (`data-f="side"`, header «هر طرف», step `inc/2`); stored `s.w` stays the TOTAL (`totalOf`/`sideOf`, `barOf(ex)` = `settings.barW` (20) or `settings.ezBar` (10) when `ex.bar===10`). A tiny `.tot` under the number shows the total. Suggestions, warm-ups, PR toast and plate calc print `wtxt()` = "۴۰ کیلو (هر طرف ۱۰)". Settings has «وزن میلهٔ خالی» and «میلهٔ خم پشت‌بازو». History/e1RM untouched (totals).
 ## Training modes (v16)
 `settings.mode` = `gym` (default, the A/B/C program above) or `cali` (military-style calisthenics). Segment control in Settings → «برنامهٔ تمرینی». `MODES` holds per-mode `W`, `FIN`, `WARM`, labels, week text; `applyMode()` copies the active set into the globals `W`/`FIN`/`WARM` (called from `load()`, on switch, after restore/reset). `nextWorkout()` cycles only over sessions of the active mode (`session.mode`, missing = gym). History, nutrition, measures and activities are shared.
@@ -57,9 +63,18 @@ Calisthenics program (intermediate), keys '1'/'2'/'3', rest 45–60 s:
 - Warm-up sets auto-suggested at 50%×8 and 75%×4 of working weight.
 - Plate calculator for barbell exercises (bar 20, lying triceps bar 10). Plates: 20/15/10/5/2.5/1.25.
 
+## Protein tracker (v25)
+Top card of the food tab: grams only, separate from the food log. `PROT` defaults (egg 6, chicken palm 30, red meat 26, fish 25, half tuna can 15, kubide skewer 15, yogurt 6, strained yogurt 15, milk 8, cheese 5, legumes 9, whey scoop 24) + custom grams. Stored in `nutrition[date].prot[{t,id?,g}]`. Target `protTarget()` = `settings.protTarget` or 1.6 g/kg of the latest weight rounded to 5. 7-day bars (`.pweek`, tap = that day). Today tab shows a protein pill.
+
+## Session time/date fix (v25)
+`lv.last` = time of the last logged set. `liveMin()` stops counting 20 min after it (forgot to tap finish), cap 240. Session date = `isoOf(lv.start)`, not the finish day. Live view warns when a session has been open > 3 h. `fixMin()` repairs old sessions with min > 300 (≈2.5 min per set).
+
 ## Food log (v13)
 Tap-to-log with household units, no calorie counting in the UI. `FOODS` catalog (~45 Persian home foods: name, unit, category, step 0.5 for rice/tuna/baguette, hidden rough kcal/protein per unit used only in export). Tapping an item adds one unit at the current time; same item tapped again within 10 min merges into the previous entry. Category chips (default "پرتکرار" = top 12 used in last 30 days, padded from `FOOD_DEFAULT`). Free-text entries still possible. Stored in `nutrition[date].meals[{t,id,q}|{t,txt}]`; legacy `log[]` is migrated into `meals` in `load()`. Checklist kept but collapsed under a `<details>`. `foodDate` (null = today) selects the day being edited: day arrows in the food header, the week strip, and the 6-week calendar in History are all `data-fday` buttons (past and future allowed); entries added to another day get time 12:00. Custom foods: the free-text box creates a reusable item in `S.foods[c_<id>]={n,u,c:'custom'}` ("name، unit", unit defaults to عدد), shown under the «سفارشی» chip with a ✕ to remove it from the list (past entries keep rendering via `FD(id)`, which resolves built-in or custom ids). Custom items have no kcal/protein in the export.
 Monthly export (food tab, bottom card): Jalali month picker → CSV (UTF-8 BOM, one row per entry: jalali/gregorian date, weekday, time, meal slot from time, food, qty, unit, category, ~kcal, ~protein, gym session/activity that day, weight if measured, flags, checklist ✓/✗). `foodExport()` uses Web Share with a File on iOS, download fallback, or clipboard copy. Send the file to Claude at month end for review.
+
+## Design (v26 Graphite + Lime)
+Tokens replaced: dark `--bg #0d0e0c`, accent lime `#c6f24e` with dark text (`--accent-fg #10120c`); light `--bg #f4f3ee`, accent olive `#3f7d0a`. Override block at the end of `<style>`: cards 16 px radius, no gradient rim, solid lime primary buttons/chips, capsule pills, lime title badge in the header, tab bar uses a lime top indicator instead of a pill. Older notes below describe the base layer.
 
 ## Design (v13 Liquid Glass, v22 azure)
 v22 accent: `--accent:#4f8dff` + `--accent2:#7c6cff` (light: #1f5fe0 / #5b47e0), `--accent-fg` white; primary buttons and active chips use a 135° accent→accent2 gradient; active tab is an accent-tinted pill; progress bar accent→good gradient; blobs cool (azure/teal/violet); `--good` mint #4ad6a3, `--warn` amber #ffb454 (semantic only), `--bad` #ff6b7a. The old amber accent is gone everywhere. v23: radii flattened — cards/panels/inputs/thumbs 8 px, buttons/tabs/toast/segments 6 px, pills/chips/RIR/seg buttons 4 px; nothing is a capsule any more except the small custom-food delete dot (50%).
@@ -84,7 +99,7 @@ Targets: 0.4–0.6 kg/week; weigh weekly (same day, fasted), waist/abdomen every
 - Service worker: cache-first with background refresh.
 
 ## Version log
-v1 stick figures · v2 human figures, Vazirmatn, icons, ratings, bike commute · v3 plate calc, warm-ups, PR/volume, RIR, muscle sets, deload · v4 font switcher · v5 theme · v6 stepper set rows · v7 nutrition tab · v8 tri-state checklist, flags, adherence history · v9 food log · v10 keep scroll · v11 no double-tap zoom, hold timer, finishers, warm-up in session, Today reorder · v12 no input zoom, measurement reminder, weight-only entries · v13 tap-to-log food with household units + monthly CSV export, Liquid Glass restyle · v14 edit any day's food from the calendar / week strip · v15 custom foods become reusable items, tab bar flush to bottom edge · v16 switchable military-calisthenics program + 4-week fitness test · v17 pull-up ladder as a main movement in C; `EX[id].start` seeds the first-session rep placeholder · v18 readable exercise animation: outlined figure, auto-fit framing, light panel, caption pill outside the svg · v19 real-person demo photos (free-exercise-db) with crossfade; drawn figure only as fallback · v20 4th weekly home calisthenics session in the gym rotation (`settings.home`).
+v1 stick figures · v2 human figures, Vazirmatn, icons, ratings, bike commute · v3 plate calc, warm-ups, PR/volume, RIR, muscle sets, deload · v4 font switcher · v5 theme · v6 stepper set rows · v7 nutrition tab · v8 tri-state checklist, flags, adherence history · v9 food log · v10 keep scroll · v11 no double-tap zoom, hold timer, finishers, warm-up in session, Today reorder · v12 no input zoom, measurement reminder, weight-only entries · v13 tap-to-log food with household units + monthly CSV export, Liquid Glass restyle · v14 edit any day's food from the calendar / week strip · v15 custom foods become reusable items, tab bar flush to bottom edge · v16 switchable military-calisthenics program + 4-week fitness test · v17 pull-up ladder as a main movement in C; `EX[id].start` seeds the first-session rep placeholder · v18 readable exercise animation: outlined figure, auto-fit framing, light panel, caption pill outside the svg · v19 real-person demo photos (free-exercise-db) with crossfade; drawn figure only as fallback · v20 4th weekly home calisthenics session in the gym rotation (`settings.home`) · v25 totals for barbell + dumbbell, hypertrophy program update (leg curl, lateral raise), protein tracker, session time/date fix · v26 Graphite + Lime theme.
 
 ## Ideas not done (deliberately)
 Calendar reminders (.ics), progress photos, Apple Watch, social features, 12-week block periodization beyond deload weeks, Peyda font (couldn't fetch).
