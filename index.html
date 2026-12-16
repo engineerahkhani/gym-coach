@@ -267,6 +267,8 @@ nav.tabs button.on svg{color:var(--accent)}
 .pweek button i{display:block;min-height:3px;border-radius:5px;background:var(--accent);opacity:.9}
 .pweek button span{font-size:11px;color:var(--muted);text-align:center;line-height:1}
 .pweek button.on{border-color:var(--accent)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.fitrow{margin-top:8px;flex-wrap:nowrap}.fitrow .fit{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;font-size:13px}.fit .ic{color:var(--accent)}
 </style>
 
 <div id="app">
@@ -743,8 +745,11 @@ function ptCard(){const ts=S.tests.slice().sort((a,b)=>a.date<b.date?-1:1),last=
 
 
 function viewLib(){return `<div class="view"><p class="muted" style="margin:0">حرکت‌های برنامهٔ <b>${MODES[mode()].label}</b>. روی هر حرکت بزن تا انیمیشن، نکات فرم و اشتباه‌های رایج را ببینی. تغییر برنامه از تنظیمات.</p><div class="exlist">${libIds().map(id=>`<button class="exitem" data-ex="${id}"><div class="thumb">${figThumb(id)}</div><div class="grow"><b>${EX[id].name}</b><div class="muted">${EX[id].m} · ${EX[id].eq}</div></div></button>`).join('')}</div></div>`;}
+/* external tutorial pages on fitamin.ir (video + steps). Links only: their media is not copied into the app. */
+const FIT={squat:[['اسکات-هالتر-از-پشت','هالتر'],['اسکوات-اسمیت','اسمیت']],goblet:[['گابلت-اسکوات']],bench:[['پرس-سینه-هالتر']],incline:[['بالاسینه-دمبل']],row:[['زیربغل-خم-هالتر']],cablerow:[['قایقی-سیمکش']],latpull:[['زیربغل-سیمکش-دست-باز-جلو']],ohp:[['پرس-سرشانه-دمبل']],rdl:[['ددلیفت-دمبل']],lunge:[['لانگ-دمبل']],hipthrust:[['هیپ-تراست-هالتر']],legcurl:[['پشت-پا-خوابیده-دستگاه']],latraise:[['نشر-جانب-دمبل']],curl:[['جلوبازو-دمبل-جفت-دست']],skull:[['پشت-بازو-خوابیده-میله-ez']],plank:[['پلانک']],sideplank:[['پلانک-پهلو']],kneeraise:[['زیرشکم-پارالل-پا-خم','(نسخهٔ پارالل)']],legraise:[['زیرشکم-پارالل-پا-صاف','(نسخهٔ پارالل)']],pushup:[['شنا-سوئدی']],dips:[['دیپ-روی-نیمکت-پا-خم']],burpee:[['بورپی']],mountainclimber:[['کوهنوردی']],superman:[['سوپرمن']],situp:[['دراز-نشست']],glutebridge:[['پل']],jumpsquat:[['اسکوات-پرشی']],pikepushup:[['شنا-سرشانه']]};
+function fitLinks(id){const L=FIT[id];if(!L)return '';return `<div class="row fitrow">${L.map(([slug,lab])=>`<a class="btn small fit" href="https://fitamin.ir/mag/movement/${encodeURIComponent(slug)}/" target="_blank" rel="noopener">${ic('play')}${lab?'ویدیو '+lab:'ویدیو آموزشی'}</a>`).join('')}</div>`;}
 function exDetail(id){const ex=EX[id],last=lastSets(id);return `<div class="card"><div class="row"><h2 class="grow">${ex.name}</h2><button class="btn small ghost" data-close>بستن</button></div>
- ${animBox(id)}
+ ${animBox(id)}${fitLinks(id)}${FIT[id]?'<p class="muted" style="margin:4px 0 0;font-size:11px">ویدیو و توضیح کامل در سایت فیتامین باز می‌شود.</p>':''}
  <p class="muted" style="margin:8px 0 0">${ex.m} · ${ex.eq} · ${fa(ex.range[0])}–${fa(ex.range[1])} ${ex.unit||'تکرار'}${ex.per?' '+ex.per:''} · استراحت ${fa(ex.rest)} ثانیه</p>
  <h3 style="margin-top:10px">${ic('check')}فرم درست</h3><ul class="tips">${ex.cues.map(c=>`<li>${c}</li>`).join('')}</ul>
  <h3 style="margin-top:10px">${ic('warn')}اشتباه رایج</h3><ul class="tips">${ex.mist.map(c=>`<li>${c}</li>`).join('')}</ul>
@@ -964,7 +969,7 @@ function viewLive(){const lv=S.live,e=lv.ex[lv.i],ex=EX[e.id],done=lv.ex.reduce(
  <div class="progress"><i style="width:${total?done/total*100:0}%"></i></div>
  ${stale?`<p class="alert" style="margin:0;border-color:var(--warn)">${ic('warn')}این جلسه از ${jstr(isoOf(lv.start))} باز مانده. اگر تمرین تمام شده، «پایان جلسه» را بزن؛ با تاریخ و مدت همان روز ذخیره می‌شود.</p>`:''}
  ${lv.i===0?`<div class="card"><div class="row"><h3 class="grow">${ic('flame')}گرم‌کردن، ۵ دقیقه</h3><span class="muted">${fa((lv.wu||[]).filter(Boolean).length)}/۴</span></div><div class="chk" style="margin-top:6px">${sessMeta(lv.w).warm.map((x,i)=>`<button class="${lv.wu&&lv.wu[i]?'on':''}" data-wu="${i}" style="min-height:40px;padding:6px 10px;font-size:13px"><span class="box" style="width:20px;height:20px">${lv.wu&&lv.wu[i]?ic('check'):''}</span><span class="grow">${x}</span></button>`).join('')}</div></div>`:''}
- <div class="card">${e.fin?`<div class="muted" style="font-size:12px">${ic('flame')}پایان جلسه، اختیاری ولی چون دوست داری</div>`:''}<h2>${ex.name}</h2>${animBox(e.id)}
+ <div class="card">${e.fin?`<div class="muted" style="font-size:12px">${ic('flame')}پایان جلسه، اختیاری ولی چون دوست داری</div>`:''}<h2>${ex.name}</h2>${animBox(e.id)}${fitLinks(e.id)}
  ${ex.unit&&/ثانیه/.test(ex.unit)?`<div class="row" style="margin-top:8px"><button class="btn grow" id="l-hold" data-sec="${(e.sets.find(x=>!x.done)||{}).r||ex.range[1]}">${ic('timer')}تایمر ${fa((e.sets.find(x=>!x.done)||{}).r||ex.range[1])} ثانیه</button></div>`:''}
  <p class="muted" style="margin:8px 0 0">${fa(e.n)} ست × ${fa(ex.range[0])}–${fa(ex.range[1])} ${ex.unit||'تکرار'}${ex.per?' '+ex.per:''} · استراحت ${fa(rest)} ثانیه</p>
  <p class="alert" style="margin:8px 0 0">${ic('info')}${e.sg.msg}</p>
