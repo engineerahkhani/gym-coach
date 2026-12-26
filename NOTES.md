@@ -24,9 +24,10 @@ Single-file offline PWA (`index.html`, ~430 KB, fonts embedded) for one person's
 ## Training program (v29, back-friendly lighter block, 2026-12-26) — CURRENT
 Data review 12-16..12-26: after the v25 volume increase, 8 sets left undone in two sessions, nearly every set at RIR 0 with lower loads, weight 83 -> 82 in 10 days (deliberate under-eating, faster than the 0.4-0.6 kg/week target), and lower-back pain since RDL on 12-20, still present on 12-26. User says v25 was too heavy and long. Changes (temporary, until 2 pain-free weeks):
 - No loaded hinge / bent-over / heavy carry: `rdl`, `row`, `farmer` out of the rotation; hanging leg raise out of the B finisher.
-- **A**: squat 3, bench 3, cablerow 3, legcurl 3, pushup 2, plank 2. Finisher deadhang 2.
-- **B**: ohp 3 (do it seated), latpull 3, lunge 2, latraise 3, glutebridge 2, deadbug 2. Finisher plank 2.
-- **C**: hipthrust 3, incline 3, pullladder 3, goblet 2, dips 2, curl 2, skull 2. Finisher sideplank 2.
+- **A**: hinge 1, squat 3, bench 3, cablerow 3, legcurl 3, pushup 2, deadbug 2. Finisher deadhang 2.
+- **B**: ohp 3 (do it seated), latpull 3, lunge 2, latraise 3, glutebridge 2. Finisher plank 2. (B list also starts with hinge 1.)
+- **C**: hinge 1, hipthrust 3, incline 3, pullladder 3, goblet 2, dips 2, curl 2, skull 2. Finisher hollow 2 + sideplank 2.
+- `hinge` (wall hip hinge, bodyweight form drill, 1x10, drawn figure, in `SHARED`) opens every gym session so the user relearns the hinge before RDL returns; skipped in the short version (`startWorkout` filters it). One anti-lordosis movement per session at the user's request: A deadbug, B glutebridge (pelvic-tilt cue added), C hollow hold.
 - 15-17 sets + finisher per session (~45 min) instead of 20-25. `glutebridge` added to `HOME_IDS` so the gym library shows it.
 - Return plan: when pain-free for 2 weeks, bring `rdl` back in B at 3 sets starting from 20 kg total, then `row` in A (or keep cablerow) and `farmer`. Do not go back to 4-set main lifts while the user is in a calorie deficit.
 

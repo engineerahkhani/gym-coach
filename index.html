@@ -383,6 +383,8 @@ const EX={
   cues:['ایستاده، دمبل‌ها کنار ران، آرنج کمی خم','دست‌ها را از پهلو تا ارتفاع شانه بالا بیاور','آرنج کمی بالاتر از مچ','آرام پایین، بدون تاب'],mist:['تاب دادن بدن','بالا بردن شانه به سمت گوش','وزنهٔ سنگین با فرم بد'],w0:'دو دمبل ۵ کیلویی (مجموع ۱۰ کیلو). این حرکت با وزنهٔ سبک و فرم تمیز جواب می‌دهد.'},
  plank:{mg:['میان‌تنه'],name:'پلانک',m:'میان‌تنه (شکم عمقی)',eq:'بدون وسیله',range:[30,45],unit:'ثانیه',inc:5,rest:60,alt:'deadbug',
   cues:['آرنج زیر شانه، بدن یک خط صاف','باسن را سفت کن، شکم را به داخل بکش','نفس طبیعی؛ گردن در امتداد بدن','اگر باسن افتاد، ست را تمام کن'],mist:['بالا رفتن باسن','افتادن کمر به پایین'],w0:'۳۰ ثانیه؛ هر هفته ۵ ثانیه اضافه کن تا ۶۰.'},
+ hinge:{mg:['میان‌تنه','باسن'],name:'هیپ هینج کنار دیوار (تمرین فرم)',m:'یادگیری خم‌شدن از لگن با کمر صاف',eq:'دیوار، بدون وزنه',range:[10,10],inc:0,rest:30,alt:'glutebridge',
+  cues:['پشت به دیوار، به فاصلهٔ یک کف دست؛ پاها عرض لگن، زانو کمی خم و ثابت','دست‌ها روی سینه؛ باسن را مستقیم عقب بده تا به دیوار بخورد','کمر صاف بماند: سر، بین کتف‌ها و دنبالچه روی یک خط','با سفت‌کردن باسن بایست؛ وقتی راحت شد نیم‌قدم از دیوار دور شو','فقط تا جایی که درد ندارد؛ آرام، ۳ ثانیه پایین'],mist:['گرد شدن کمر یا افتادن سر','خم شدن زیاد زانو (تبدیل به اسکوات)','خم شدن از کمر به‌جای عقب دادن باسن'],w0:'بدون وزنه، ۱۰ تکرار آرام. اگر شک داری، یک چوب پشتت بگیر: باید به سر، کتف و دنبالچه چسبیده بماند.'},
  deadbug:{mg:['میان‌تنه'],name:'ددباگ',m:'شکم عمقی، ثبات کمر',eq:'تشک',range:[8,10],unit:'تکرار هر طرف',inc:2,rest:45,alt:'plank',
   cues:['به پشت بخواب، دست‌ها رو به سقف، زانو ۹۰ درجه','کمر را به زمین بچسبان و نگه دار','دست راست و پای چپ را آرام دور کن، بازدم','برگرد و طرف دیگر؛ کمر از زمین جدا نشود'],mist:['جدا شدن کمر از زمین','سریع انجام دادن'],w0:'بدون وزنه.'},
  curl:{db:2,mg:['بازو'],name:'جلوبازو دمبل',m:'دوسر بازو',eq:'دمبل',range:[10,12],inc:5,rest:60,alt:'cablerow',
@@ -432,7 +434,7 @@ Object.assign(EX,{
  run:{c:1,mg:[],name:'اینتروال دویدن',m:'قلب، چربی‌سوزی، استقامت',eq:'پارک، پیست یا تردمیل',range:[8,8],unit:'دور',inc:1,rest:0,alt:'bike',
   cues:['۲۰ ثانیه دوی تند، ۴۰ ثانیه راه‌رفتن یا دوی آرام','۸ دور = ۸ دقیقه','قبلش ۳ دقیقه دوی آرام، بعدش ۲ دقیقه راه برو','قدم کوتاه، بدن کمی جلو، دست‌ها شل'],mist:['سرعت کامل از دور اول','دویدن روی پاشنه با قدم بلند'],w0:'۸ دور؛ وقتی راحت شد ۱۰ دور یا ۳۰/۳۰.'},
  glutebridge:{c:1,mg:['باسن'],name:'پل باسن',m:'باسن، همسترینگ',eq:'تشک',range:[15,20],inc:5,rest:45,alt:'bwlunge',
-  cues:['به پشت، زانو خم، پاشنه نزدیک باسن','باسن را بالا بده تا زانو، لگن و شانه یک خط شود','بالا ۱ ثانیه باسن را سفت کن','آرام پایین، بدون لمس کامل زمین'],mist:['قوس زیاد کمر','فشار از پنجه به‌جای پاشنه'],w0:'وقتی ۲۰ راحت شد، تک‌پا بزن.'},
+  cues:['به پشت، زانو خم، پاشنه نزدیک باسن','اول لگن را بچرخان تا گودی کمر به زمین بچسبد، بعد باسن را بالا بده تا زانو، لگن و شانه یک خط شود','بالا ۱ ثانیه باسن را سفت کن','آرام پایین، بدون لمس کامل زمین'],mist:['قوس زیاد کمر','فشار از پنجه به‌جای پاشنه'],w0:'وقتی ۲۰ راحت شد، تک‌پا بزن.'},
  hollow:{c:1,mg:['میان‌تنه'],name:'هالو هولد',m:'شکم عمقی، ثبات تنه',eq:'تشک',range:[20,30],unit:'ثانیه',inc:5,rest:45,alt:'plank',
   cues:['به پشت؛ کمر را به زمین بچسبان','پاها و شانه‌ها چند سانت بلند؛ دست‌ها کنار گوش یا جلو','بدن شکل موز؛ چانه کمی پایین','نفس آرام؛ کمر از زمین جدا نشود'],mist:['جدا شدن کمر از زمین','پاها خیلی بالا (آسان شدن)'],w0:'اگر سخت بود زانو خم یا دست‌ها جلو.'},
  superman:{c:1,mg:['پشت','باسن'],name:'سوپرمن',m:'کمر، باسن، پشت',eq:'تشک',range:[12,15],inc:2,rest:45,alt:'glutebridge',
@@ -445,7 +447,7 @@ EX.pullladder={mg:['پشت','بازو'],name:'نردبان بارفیکس',m:'ز
  mist:['نصفه بالا آمدن (چانه زیر میله)','رها کردن سریع در منفی','تاب دادن بدن برای بالا رفتن'],w0:'۳ ست × (۱ کامل + ۳ منفی ۴ ثانیه‌ای). وقتی هر ۳ ست ۳ تکرار کامل شد، منفی‌ها را حذف می‌کنیم و می‌رویم ۳ ست × ۳ تا ۵ بارفیکس.'};
 EX.deadhang.altc='plank';EX.chinneg.altc='deadhang';EX.pullup.alt='pullladder';EX.chinup.alt='pullladder';EX.deadhang.range=[30,45];
 const CALI=Object.keys(EX).filter(id=>EX[id].c);
-const SHARED=['plank','sideplank','deadbug','deadhang','kneeraise','legraise','crunch','chinneg','pullladder'];
+const SHARED=['hinge','plank','sideplank','deadbug','deadhang','kneeraise','legraise','crunch','chinneg','pullladder'];
 const PROG={bodyweight:new Set([...SHARED,...CALI])};
 const mode=()=>(S&&S.settings&&S.settings.mode)||'gym';
 const altOf=id=>(mode()==='cali'&&EX[id].altc)||EX[id].alt;
@@ -477,12 +479,12 @@ function e1rm(w,r){return r>0?Math.round(w*(1+r/30)):0;}
 
 /* ---------- workouts ---------- */
 const WG={
- A:{name:'جلسهٔ A · اسکوات، سینه و پشت پا',list:[['squat',3],['bench',3],['cablerow',3],['legcurl',3],['pushup',2],['plank',2]]},
- B:{name:'جلسهٔ B · سرشانه، زیربغل و باسن',list:[['ohp',3],['latpull',3],['lunge',2],['latraise',3],['glutebridge',2],['deadbug',2]]},
- C:{name:'جلسهٔ C · سینه، بارفیکس، باسن و بازو',list:[['hipthrust',3],['incline',3],['pullladder',3],['goblet',2],['dips',2],['curl',2],['skull',2]]},
+ A:{name:'جلسهٔ A · اسکوات، سینه و پشت پا',list:[['hinge',1],['squat',3],['bench',3],['cablerow',3],['legcurl',3],['pushup',2],['deadbug',2]]},
+ B:{name:'جلسهٔ B · سرشانه، زیربغل و باسن',list:[['hinge',1],['ohp',3],['latpull',3],['lunge',2],['latraise',3],['glutebridge',2]]},
+ C:{name:'جلسهٔ C · سینه، بارفیکس، باسن و بازو',list:[['hinge',1],['hipthrust',3],['incline',3],['pullladder',3],['goblet',2],['dips',2],['curl',2],['skull',2]]},
  H:{name:'جلسهٔ خانه · کالیستنیکس مداری',home:true,list:[['pushup',3],['airsquat',3],['bwlunge',2],['burpee',3],['mountainclimber',3],['hollow',3]]},
 };
-const FING={A:[['deadhang',2]],B:[['plank',2]],C:[['sideplank',2]],H:[['superman',2],['situp',2]]};
+const FING={A:[['deadhang',2]],B:[['plank',2]],C:[['hollow',2],['sideplank',2]],H:[['superman',2],['situp',2]]};
 const HOME_IDS=new Set(['pushup','airsquat','bwlunge','burpee','mountainclimber','hollow','superman','situp','dips','glutebridge']);
 /* per-session meta: the home session is bodyweight, shorter, warms up like the calisthenics program */
 const sessMeta=w=>W[w]&&W[w].home?{icon:'flame',full:'~۲۵ دقیقه',warm:WARMC,label:'خانه'}:{icon:MODES[mode()].icon,full:MODES[mode()].full,warm:WARM,label:MODES[mode()].label};
@@ -520,6 +522,7 @@ const POSES={
  crunch:[{t:-90,th:70,sh:-10,hipH:4,ua:230,fa:120,hipX:55},{t:-62,th:70,sh:-10,hipH:4,ua:230,fa:120,hipX:55}],
  chinneg:[{t:0,th:15,sh:-50,hipH:70,ua:195,fa:330,prop:'barup',hipX:60},{t:0,th:5,sh:-10,hipH:52,ua:180,fa:180,prop:'barup',hipX:60}],
  plank:[{t:88,th:-65,sh:-65,ua:10,fa:90,ax:32},{t:92,th:-65,sh:-65,ua:10,fa:90,ax:32}],
+ hinge:[{t:5,th:3,sh:-2,ua:20,fa:150},{t:60,th:15,sh:-10,ua:20,fa:150}],
  deadbug:[{t:-90,th:180,sh:90,hipH:4,ua:180,fa:180,hipX:55},{t:-90,th:180,sh:90,th2:110,sh2:100,hipH:4,ua:180,fa:180,ua2:270,fa2:270,hipX:55}],
  curl:[{t:0,ua:0,fa:0,prop:'db'},{t:0,ua:-10,fa:150,prop:'db'}],
  skull:[{t:-90,th:70,sh:-10,ua:180,fa:180,prop:'db',bench:1,ax:82},{t:-90,th:70,sh:-10,ua:180,fa:270,prop:'db',bench:1,ax:82}],
@@ -576,6 +579,7 @@ const CAPS={
  legraise:['آویزان، شانه فعال','پاها تا ۹۰ درجه، کمر گرد'],
  crunch:['زانو خم، دست روی سینه','شانه‌ها ۱۰ تا ۱۵ سانت بالا، بازدم'],
  chinneg:['چانه بالای میله','۳ تا ۵ ثانیه آرام پایین'],
+ hinge:['ایستاده: پشت به دیوار، زانو کمی خم','باسن عقب تا دیوار؛ کمر صاف، سر در امتداد تنه'],
  deadbug:['شروع: دست‌ها بالا، زانو ۹۰ درجه، کمر به زمین','دست و پای مخالف دور می‌شوند؛ کمر چسبیده بماند'],
  curl:['شروع: آرنج چسبیده به بدن','بالا: فقط ساعد حرکت می‌کند'],
  skull:['شروع: دست‌ها رو به سقف','پایین: تا نزدیک پیشانی، آرنج ثابت'],
@@ -788,7 +792,7 @@ function ptCard(){const ts=S.tests.slice().sort((a,b)=>a.date<b.date?-1:1),last=
 
 function viewLib(){return `<div class="view"><p class="muted" style="margin:0">حرکت‌های برنامهٔ <b>${MODES[mode()].label}</b>. روی هر حرکت بزن تا انیمیشن، نکات فرم و اشتباه‌های رایج را ببینی. تغییر برنامه از تنظیمات.</p><div class="exlist">${libIds().map(id=>`<button class="exitem" data-ex="${id}"><div class="thumb">${figThumb(id)}</div><div class="grow"><b>${EX[id].name}</b><div class="muted">${EX[id].m} · ${EX[id].eq}</div></div></button>`).join('')}</div></div>`;}
 /* external tutorial pages on fitamin.ir (video + steps). Links only: their media is not copied into the app. */
-const FIT={squat:[['اسکات-هالتر-از-پشت','هالتر'],['اسکوات-اسمیت','اسمیت']],goblet:[['گابلت-اسکوات']],bench:[['پرس-سینه-هالتر']],incline:[['بالاسینه-دمبل']],row:[['زیربغل-خم-هالتر']],cablerow:[['قایقی-سیمکش']],latpull:[['زیربغل-سیمکش-دست-باز-جلو']],ohp:[['پرس-سرشانه-دمبل']],rdl:[['ددلیفت-دمبل']],lunge:[['لانگ-دمبل']],hipthrust:[['هیپ-تراست-هالتر']],legcurl:[['پشت-پا-خوابیده-دستگاه']],latraise:[['نشر-جانب-دمبل']],curl:[['جلوبازو-دمبل-جفت-دست']],skull:[['پشت-بازو-خوابیده-میله-ez']],plank:[['پلانک']],sideplank:[['پلانک-پهلو']],kneeraise:[['زیرشکم-پارالل-پا-خم','(نسخهٔ پارالل)']],legraise:[['زیرشکم-پارالل-پا-صاف','(نسخهٔ پارالل)']],pushup:[['شنا-سوئدی']],dips:[['دیپ-روی-نیمکت-پا-خم']],burpee:[['بورپی']],mountainclimber:[['کوهنوردی']],superman:[['سوپرمن']],situp:[['دراز-نشست']],glutebridge:[['پل']],jumpsquat:[['اسکوات-پرشی']],pikepushup:[['شنا-سرشانه']]};
+const FIT={squat:[['اسکات-هالتر-از-پشت','هالتر'],['اسکوات-اسمیت','اسمیت']],goblet:[['گابلت-اسکوات']],bench:[['پرس-سینه-هالتر']],incline:[['بالاسینه-دمبل']],row:[['زیربغل-خم-هالتر']],cablerow:[['قایقی-سیمکش']],latpull:[['زیربغل-سیمکش-دست-باز-جلو']],ohp:[['پرس-سرشانه-دمبل']],rdl:[['ددلیفت-دمبل']],hinge:[['ددلیفت-دمبل','همین الگو با وزنه (فقط برای دیدن فرم)']],lunge:[['لانگ-دمبل']],hipthrust:[['هیپ-تراست-هالتر']],legcurl:[['پشت-پا-خوابیده-دستگاه']],latraise:[['نشر-جانب-دمبل']],curl:[['جلوبازو-دمبل-جفت-دست']],skull:[['پشت-بازو-خوابیده-میله-ez']],plank:[['پلانک']],sideplank:[['پلانک-پهلو']],kneeraise:[['زیرشکم-پارالل-پا-خم','(نسخهٔ پارالل)']],legraise:[['زیرشکم-پارالل-پا-صاف','(نسخهٔ پارالل)']],pushup:[['شنا-سوئدی']],dips:[['دیپ-روی-نیمکت-پا-خم']],burpee:[['بورپی']],mountainclimber:[['کوهنوردی']],superman:[['سوپرمن']],situp:[['دراز-نشست']],glutebridge:[['پل']],jumpsquat:[['اسکوات-پرشی']],pikepushup:[['شنا-سرشانه']]};
 function fitLinks(id){const L=FIT[id];if(!L)return '';return `<div class="row fitrow">${L.map(([slug,lab])=>`<a class="btn small fit" href="https://fitamin.ir/mag/movement/${encodeURIComponent(slug)}/" target="_blank" rel="noopener">${ic('play')}${lab?'ویدیو '+lab:'ویدیو آموزشی'}</a>`).join('')}</div>`;}
 function exDetail(id){const ex=EX[id],last=lastSets(id);return `<div class="card"><div class="row"><h2 class="grow">${ex.name}</h2><button class="btn small ghost" data-close>بستن</button></div>
  ${animBox(id)}${fitLinks(id)}${FIT[id]?'<p class="muted" style="margin:4px 0 0;font-size:11px">ویدیو و توضیح کامل در سایت فیتامین باز می‌شود.</p>':''}
@@ -1001,7 +1005,7 @@ function foodExport(mk,copy){const csv=foodCSV(mk),name='food-'+mk.replace('-','
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
 
 /* ---------- live workout ---------- */
-function startWorkout(w,short){const list=(short?W[w].list.slice(0,3).map(([id])=>[id,2]):W[w].list).concat(short?[]:(FIN[w]||[]));
+function startWorkout(w,short){const list=(short?W[w].list.filter(([id])=>id!=='hinge').slice(0,3).map(([id])=>[id,2]):W[w].list).concat(short?[]:(FIN[w]||[]));
  S.live={w,short,mode:mode(),start:Date.now(),i:0,ex:list.map(([id,n])=>{const sg=suggest(id,n);return {id,n,sg,sets:Array.from({length:n},(_,i)=>{const ls=(lastSets(id)||{sets:[]}).sets[i];return {w:sg.w!==null&&sg.w!==undefined?sg.w:'',r:sg.r!==undefined?sg.r:(ls&&ls.r?ls.r:''),rir:null,done:false};}),warm:[false,false]};}),note:'',wu:[false,false,false,false]};
  S.live.ex.forEach(x=>{x.fin=!short&&(FIN[w]||[]).some(([id])=>id===x.id);});
  save();if(S.settings.wake)wake(true);render();}
