@@ -477,13 +477,13 @@ function e1rm(w,r){return r>0?Math.round(w*(1+r/30)):0;}
 
 /* ---------- workouts ---------- */
 const WG={
- A:{name:'جلسهٔ A · اسکوات، سینه و پشت پا',list:[['squat',4],['bench',4],['row',3],['legcurl',3],['pushup',2],['plank',2],['farmer',2]]},
- B:{name:'جلسهٔ B · پشت بدن و سرشانه',list:[['rdl',4],['ohp',3],['latpull',3],['lunge',3],['latraise',3],['deadbug',2]]},
- C:{name:'جلسهٔ C · سینه، پشت، باسن و بازو',list:[['hipthrust',3],['incline',3],['cablerow',3],['pullladder',3],['goblet',3],['dips',2],['curl',3],['skull',3]]},
+ A:{name:'جلسهٔ A · اسکوات، سینه و پشت پا',list:[['squat',3],['bench',3],['cablerow',3],['legcurl',3],['pushup',2],['plank',2]]},
+ B:{name:'جلسهٔ B · سرشانه، زیربغل و باسن',list:[['ohp',3],['latpull',3],['lunge',2],['latraise',3],['glutebridge',2],['deadbug',2]]},
+ C:{name:'جلسهٔ C · سینه، بارفیکس، باسن و بازو',list:[['hipthrust',3],['incline',3],['pullladder',3],['goblet',2],['dips',2],['curl',2],['skull',2]]},
  H:{name:'جلسهٔ خانه · کالیستنیکس مداری',home:true,list:[['pushup',3],['airsquat',3],['bwlunge',2],['burpee',3],['mountainclimber',3],['hollow',3]]},
 };
-const FING={A:[['deadhang',2]],B:[['legraise',2]],C:[['sideplank',2]],H:[['superman',2],['situp',2]]};
-const HOME_IDS=new Set(['pushup','airsquat','bwlunge','burpee','mountainclimber','hollow','superman','situp','dips']);
+const FING={A:[['deadhang',2]],B:[['plank',2]],C:[['sideplank',2]],H:[['superman',2],['situp',2]]};
+const HOME_IDS=new Set(['pushup','airsquat','bwlunge','burpee','mountainclimber','hollow','superman','situp','dips','glutebridge']);
 /* per-session meta: the home session is bodyweight, shorter, warms up like the calisthenics program */
 const sessMeta=w=>W[w]&&W[w].home?{icon:'flame',full:'~۲۵ دقیقه',warm:WARMC,label:'خانه'}:{icon:MODES[mode()].icon,full:MODES[mode()].full,warm:WARM,label:MODES[mode()].label};
 const WARMG=['۵ دقیقه دوچرخه یا تردمیل آرام','۱۰ اسکوات بدون وزنه','۱۰ چرخش شانه هر جهت + ۱۰ هیپ هینج','یک ست سبک (۵۰٪ وزنه) از حرکت اول'];
@@ -494,7 +494,7 @@ const WC={
 };
 const FINC={'1':[['kneeraise',2],['deadhang',2]],'2':[['situp',2],['sideplank',2]],'3':[['legraise',2],['crunch',2]]};
 const WARMC=['۶۰ ثانیه جامپینگ‌جک یا طناب','۱۰ چرخش بازو هر جهت + ۱۰ چرخش لگن','۱۰ اسکوات آرام + ۵ لانگ هر پا','۳۰ ثانیه زانوبلند درجا + ۵ شنای آرام'];
-const MODES={gym:{W:WG,FIN:FING,WARM:WARMG,label:'باشگاه',icon:'dumbbell',full:'~۶۰ دقیقه',shortNote:'نسخهٔ کوتاه برای روزهای بی‌حوصله: فقط ۳ حرکت اول، ۲ ست. رفتن به باشگاه از بی‌نقص تمرین کردن مهم‌تر است.',week:'هفته از شنبه شروع می‌شود. هدف: ۳ جلسه باشگاه + ۱ جلسهٔ خانه (کالیستنیکس، ۲۵ دقیقه) یا شنا/تنیس. رکاب‌زدن سربالایی برگشت هم کاردیو حساب می‌شود.'},
+const MODES={gym:{W:WG,FIN:FING,WARM:WARMG,label:'باشگاه',icon:'dumbbell',full:'~۴۵ دقیقه',shortNote:'نسخهٔ کوتاه برای روزهای بی‌حوصله: فقط ۳ حرکت اول، ۲ ست. رفتن به باشگاه از بی‌نقص تمرین کردن مهم‌تر است.',week:'هفته از شنبه شروع می‌شود. هدف: ۳ جلسه باشگاه + ۱ جلسهٔ خانه (کالیستنیکس، ۲۵ دقیقه) یا شنا/تنیس. رکاب‌زدن سربالایی برگشت هم کاردیو حساب می‌شود.'},
  cali:{W:WC,FIN:FINC,WARM:WARMC,label:'کالیستنیکس',icon:'flame',full:'~۴۵ دقیقه',shortNote:'نسخهٔ کوتاه: ۳ حرکت اول، ۲ ست، هرجا که هستی. حتی ۱۵ دقیقه هم زنجیره را حفظ می‌کند.',week:'هفته از شنبه شروع می‌شود. هدف: ۳ جلسهٔ کالیستنیکس (با یک روز فاصله) + ۱ جلسه شنا، تنیس یا دویدن. بدون تجهیزات؛ فقط یک میلهٔ بارفیکس و یک نیمکت یا صندلی.'}};
 let W,FIN,WARM;function applyMode(){const c=MODES[mode()]||MODES.gym;W=c.W;FIN=c.FIN;WARM=c.WARM;}
 const RULESC=['سه جلسه در هفته با یک روز فاصله؛ جلسه‌ها پشت سر هم نباشند.','استراحت بین ست‌ها ۴۵ تا ۶۰ ثانیه؛ هدف تعداد بالا با فرم تمیز است، نه سرعت.','هر حرکت یک بازهٔ تکرار دارد؛ وقتی همهٔ ست‌ها به سقف رسید، دفعهٔ بعد اپ تکرار بیشتری پیشنهاد می‌دهد. اگر دو هفته پشت هم سقف را زدی، نسخهٔ سخت‌تر را بزن (شنای الماسی، پا روی پله، پرش، تک‌پا).','«در توان» را صادقانه ثبت کن: ۰ یعنی تا مرز، ۳+ یعنی خیلی راحت.','هفتهٔ ۴، ۸ و ۱۲ سبک است: تکرارها ۲۰٪ کمتر.','بارفیکس نشد؟ منفی بزن (۳ تا ۵ ثانیه پایین آمدن) یا آویزان بمان؛ هر هفته یک تکرار اضافه کن.','تست آمادگی هر ۴ هفته، همیشه با همان شرایط (ساعت روز، زمین، کفش).','دویدن یا طناب را کنار شنا به‌عنوان کاردیو حساب کن.','دور شکم را هر دو هفته ثبت کن، نه هر روز. غذا: چک‌لیست روزانه در تب تغذیه.'];
