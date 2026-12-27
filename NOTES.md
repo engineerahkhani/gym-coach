@@ -28,6 +28,7 @@ Data review 12-16..12-26: after the v25 volume increase, 8 sets left undone in t
 - **B**: ohp 3 (do it seated), latpull 3, lunge 2, latraise 3, glutebridge 2. Finisher plank 2. (B list also starts with hinge 1.)
 - **C**: hinge 1, hipthrust 3, incline 3, pullladder 3, goblet 2, dips 2, curl 2, skull 2. Finisher hollow 2 + sideplank 2.
 - `hinge` (wall hip hinge, bodyweight form drill, 1x10, drawn figure, in `SHARED`) opens every gym session so the user relearns the hinge before RDL returns; skipped in the short version (`startWorkout` filters it). One anti-lordosis movement per session at the user's request: A deadbug, B glutebridge (pelvic-tilt cue added), C hollow hold.
+- Coach review 12-27: `legcurl` 3 added to B (hamstrings 6 sets/week over two days, replacing the lost RDL volume); wider rep ranges where the smallest jump is large (latraise 12-20, curl 8-12, cablerow 8-12) to stop the load yo-yo seen in the logs; OHP cue now says seated. Advice given: same weight on all working sets (the user ramps every set), finish at RIR 1-2 instead of 0, walk daily while cycling is off, ~130 g protein.
 - 15-17 sets + finisher per session (~45 min) instead of 20-25. `glutebridge` added to `HOME_IDS` so the gym library shows it.
 - Return plan: when pain-free for 2 weeks, bring `rdl` back in B at 3 sets starting from 20 kg total, then `row` in A (or keep cablerow) and `farmer`. Do not go back to 4-set main lifts while the user is in a calorie deficit.
 
